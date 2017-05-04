@@ -112,7 +112,7 @@ int main(int /*argc*/, char * /*argv*/[])
     struct TA_MACD_State *state = NULL;
 
     // allocate new function state object
-    res = (TA_RetCode)TA_MACD_StateInit(&state, 12, 26, 9);
+    res = TA_MACD_StateInit(&state, 12, 26, 9);
 
     if(res != TA_SUCCESS)
     {
@@ -127,10 +127,10 @@ int main(int /*argc*/, char * /*argv*/[])
     for (int i = 0; i < data_size; i++)
     {
         // get TA_MACD results
-        res = (TA_RetCode)TA_MACD_State(
-                      state,                                   // function state object
-                      data[i],                                 // data value
-                      &outMACD, &outMACDSignal, &outMACDHist); // results
+        res = TA_MACD_State(
+                    state,                                   // function state object
+                    data[i],                                 // data value
+                    &outMACD, &outMACDSignal, &outMACDHist); // results
 
         // in this case for i in [0;32] function will return TA_NEED_MORE_DATA
         // as values passed to it are used for MACD initialization
@@ -145,7 +145,7 @@ int main(int /*argc*/, char * /*argv*/[])
         }
     }
 
-    res = (TA_RetCode)TA_MACD_StateFree(&state);
+    res = TA_MACD_StateFree(&state);
     if(res != TA_SUCCESS)
     {
         fprintf( stderr, "Error TA_MACD_StateFree: %d", res);
@@ -158,5 +158,4 @@ int main(int /*argc*/, char * /*argv*/[])
         return -1;
     }
 }
-
 ```
