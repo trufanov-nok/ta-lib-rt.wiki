@@ -8,7 +8,7 @@ Once you got the sources you may build the library.
 ## Via `cmake` on linux
 
 ```
-cd ta-lib-rt
+cd cd ta-lib-rt/ta-lib
 mkdir build && cd build
 cmake ..
 make
