@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include "ta_func.h"
 
-int main(int /*argc*/, char * /*argv*/[])
+int main(int argc, char *argv[])
 {
 
     TA_RetCode res = TA_Initialize();
@@ -22,15 +22,15 @@ int main(int /*argc*/, char * /*argv*/[])
                              132.12, 135.72, 136.66, 139.78, 139.14, 139.99, 140.64, 143.66};
 
     const int data_size = sizeof(data) / sizeof(double);
-    // TA_MACD_Lookback retuns number of elements used to initializa moving average (33 in this case)
+    // TA_MACD_Lookback retuns number of elements used to initialize moving average (33 in this case)
     // 12, 26, 9 - are default MACD specific periods
     int res_size = data_size - TA_MACD_Lookback(12, 26, 9);
     // res_size is 17 - MACD can't be calculated for first 33 values as they're used for its initialization
 
     // dynamically allocate output arrays
-    double* outMACD = new double[res_size];
-    double* outMACDSignal = new double[res_size];
-    double* outMACDHist = new double[res_size];
+    double* outMACD = malloc(res_size * sizeof(double));
+    double* outMACDSignal = malloc(res_size *sizeof(double));
+    double* outMACDHist = malloc(res_size * sizeof(double));
 
     int outBegIdx= 0;
     int outNbElement = 0;
@@ -50,9 +50,9 @@ int main(int /*argc*/, char * /*argv*/[])
     } else
         fprintf( stderr, "Error TA_MACD: %d", res);
 
-    delete outMACD;
-    delete outMACDSignal;
-    delete outMACDHist;
+    free(outMACD);
+    free(outMACDSignal);
+    free(outMACDHist);
 
     res = TA_Shutdown();
     if(res != TA_SUCCESS)
@@ -90,7 +90,7 @@ Result for day #50 outMACD: 9.085758 outMACDSignal: 7.797168 outMACDHist: 1.2885
 #include <stdio.h>
 #include "ta_func.h"
 
-int main(int /*argc*/, char * /*argv*/[])
+int main(int argc, char *argv[])
 {
 
     TA_RetCode res = TA_Initialize();
